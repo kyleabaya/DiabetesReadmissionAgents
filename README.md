@@ -77,6 +77,15 @@ All three models perform similarly (AUC ≈ 0.65), which suggests the data, not 
 | Correct modifiable/non-modifiable labels | 99.5% |
 | Patients receiving 1–3 recommendations | 91.1% (8 low-signal patients received none) |
 
+### Agent 2 (100 test patients, staff budgets of 20/40/60 hours)
+
+Expected readmissions prevented (patients followed up in parentheses):
+
+| Budget | Rank-by-risk baseline | PuLP optimizer | LLM choice + PuLP |
+|---|---|---|---|
+| 20 h | 0.725 (40) | **0.786 (67)** | 0.652 (47) |
+| 40 h | 1.130 (80) | **1.159 (93)** | 1.003 (66) |
+| 60 h | 1.248 (100) | **1.383 (99)** | 1.276 (85) |
 ---
 
 ## Limitations & Future Work
@@ -141,7 +150,7 @@ All three models perform similarly (AUC ≈ 0.65), which suggests the data, not 
 ## Contributions
 
 - **Tara Rajagopalan:** data cleaning and train/test split, exploratory data analysis, Agent 1 design (prompting, grounding tables, structured output) and evaluation
-- **Kyle Abaya:** XGBoost risk model, calibration, and Agent 2 (LLM and PuLP follow-up allocation)
+- **Kyle Abaya:** EDA, XGBoost risk model, calibration, model comparison and Agent 2 (LLM and PuLP follow-up allocation)
 
 ## References
 
