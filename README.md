@@ -3,7 +3,7 @@
 An LLM-based decision-support prototype that turns 30-day hospital readmission risk for diabetic patients into evidence-grounded care recommendations and staffing-aware follow-up plans for physician review.
 
 > **Team project** for AAI-501 (Introduction to AI), University of San Diego, Fall 2026
-> **Authors:** Tara Rajagopalan & Kyle Abaya. Forked from [kyleabaya/FinalProject501](https://github.com/kyleabaya/FinalProject501).
+> **Authors:** Tara Rajagopalan & Kyle Abaya.
 > **Educational prototype only. Not for clinical use.**
 
 ---
