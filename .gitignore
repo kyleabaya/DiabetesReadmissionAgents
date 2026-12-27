@@ -8,3 +8,6 @@ data/*.csv
 !data/IDS_mapping.csv
 !data/agent1_final_batch.csv
 !data/agent2_llm_choices.csv
+
+.DS_Store
+__pycache__/
