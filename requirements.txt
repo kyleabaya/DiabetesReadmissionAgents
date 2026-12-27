@@ -1,0 +1,10 @@
+pandas
+numpy
+scikit-learn
+xgboost
+pulp
+matplotlib
+seaborn
+openpyxl
+google-genai
+python-dotenv

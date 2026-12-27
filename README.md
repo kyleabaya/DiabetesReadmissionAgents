@@ -101,20 +101,21 @@ Expected readmissions prevented (patients followed up in parentheses):
 ## Repository Structure
 
 ```
-├── data/                                    # raw + cleaned datasets (X_train.csv, X_test.csv, X_train_model.csv, X_test_model.csv)
+├── data/                                    # IDS_mapping.csv + saved agent outputs; generated datasets are git-ignored
 ├── figures/                                 # EDA and evaluation charts
 ├── baseline_notebook/                       # Kaggle XGBoost baseline comparison
 ├── Agent 1 Evaluation Tables/               # Agent 1 evaluation outputs
 │
 ├── EDA.ipynb                                # exploratory data analysis
 ├── EDA_Kyle.ipynb                           # additional EDA + initial XGBoost baseline
-├── build_cleanedDataset.py.ipynb            # cleaning (Part A) + feature grouping and missing flags (Part B)
+├── build_cleaned_dataset.ipynb              # cleaning (Part A) + feature grouping and missing flags (Part B)
 ├── encode_for_model.ipynb                   # numeric encoding for XGBoost (118 features)
 ├── TrainAndTestSetBuilding.ipynb            # stratified 80/20 split, matched across readable + model datasets
 ├── train_xgboost.ipynb                      # XGBoost + comparison models, threshold, Platt calibration
 ├── Agent1.ipynb                             # Gemini recommendation agent + evaluation
 ├── NumRecommendationsCheck.ipynb            # checks recommendation counts per patient
 ├── Agent2.ipynb                             # LLM + PuLP follow-up allocation under staff budgets
+├── requirements.txt                         # Python dependencies
 │
 ├── Agent_1_VariableClassification_Table.xlsx  # modifiable vs. non-modifiable reference table
 ├── EvidenceBasedTableAgent1.xlsx            # evidence table of interventions E1–E5
@@ -127,15 +128,15 @@ Expected readmissions prevented (patients followed up in parentheses):
 
 1. **Clone the repo and install dependencies:**
    ```bash
-   pip install pandas numpy scikit-learn xgboost pulp google-genai
+   pip install -r requirements.txt
    ```
-2. **Download the dataset** from the UCI link above and place it in `data/`.
+2. **Download the dataset** from the UCI link above and place `diabetic_data.csv` in `data/`. The cleaned datasets and train/test splits are not tracked in git; steps 1–4 below regenerate them.
 3. **Set your Gemini API key:**
    ```bash
    export GEMINI_API_KEY="your-key-here"
    ```
 4. **Run the notebooks in this order:**
-   1. `build_cleanedDataset.py.ipynb`: clean the data and create the missing-data flags
+   1. `build_cleaned_dataset.ipynb`: clean the data and create the missing-data flags
    2. `encode_for_model.ipynb`: build the numeric dataset for XGBoost
    3. `TrainAndTestSetBuilding.ipynb`: create the matched, stratified train/test splits
    4. `train_xgboost.ipynb`: train the risk model and save calibrated risk scores
